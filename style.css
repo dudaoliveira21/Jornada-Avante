@@ -1,0 +1,3980 @@
+/* ============================================================
+   JORNADA AVANTE
+   styles.css
+
+   PALETA PRINCIPAL
+   Azul noite:      #101A22
+   Azul profundo:   #0A131B
+   Azul secundário: #142633
+   Pergaminho:      #E8DFC9
+   Pergaminho 2:    #F1EBDD
+   Dourado:         #C7A45A
+   Dourado claro:   #E1C47F
+   Off-white:       #F4F1E8
+   Texto escuro:    #18222A
+============================================================ */
+
+
+/* ============================================================
+   FONTES
+============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap');
+
+
+/* ============================================================
+   RESET
+============================================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    font-family: "Source Serif 4", Georgia, serif;
+
+    font-size: 18px;
+    line-height: 1.7;
+
+    color: #18222A;
+    background: #101A22;
+
+    overflow-x: hidden;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+    font-family: "Source Serif 4", Georgia, serif;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+blockquote {
+    margin-top: 0;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ============================================================
+   VARIÁVEIS
+============================================================ */
+
+:root {
+
+    --azul-noite: #101A22;
+    --azul-profundo: #0A131B;
+    --azul-secundario: #142633;
+
+    --pergaminho: #E8DFC9;
+    --pergaminho-claro: #F1EBDD;
+    --pergaminho-muito-claro: #F6F1E7;
+
+    --dourado: #C7A45A;
+    --dourado-claro: #E1C47F;
+    --dourado-escuro: #977437;
+
+    --off-white: #F4F1E8;
+
+    --texto-escuro: #18222A;
+    --texto-suave: #56616A;
+
+    --vermelho: #8A3E36;
+
+    --container: 1180px;
+    --container-texto: 820px;
+
+    --radius: 6px;
+
+    --sombra:
+        0 20px 55px rgba(0, 0, 0, 0.16);
+
+    --sombra-dourada:
+        0 14px 38px rgba(199, 164, 90, 0.17);
+}
+
+
+/* ============================================================
+   CONTAINERS
+============================================================ */
+
+.hero__container,
+.section__container,
+.footer__container {
+
+    width: min(calc(100% - 48px),
+            var(--container));
+
+    margin-inline: auto;
+
+    position: relative;
+    z-index: 2;
+}
+
+.section {
+    position: relative;
+
+    padding:
+        110px 0;
+
+    overflow: hidden;
+}
+
+.section__header {
+    width: min(100%, 900px);
+
+    margin:
+        0 auto 52px;
+
+    text-align: center;
+}
+
+.section__title {
+    margin-bottom: 0;
+
+    font-family: "Lora", Georgia, serif;
+
+    font-size:
+        clamp(2rem,
+            4vw,
+            3.5rem);
+
+    line-height: 1.15;
+
+    letter-spacing: -0.025em;
+
+    font-weight: 700;
+}
+
+.section__title span {
+    display: block;
+}
+
+.section__eyebrow {
+    margin-bottom: 18px;
+
+    font-size: 0.82rem;
+
+    line-height: 1.4;
+
+    font-weight: 700;
+
+    letter-spacing: 0.18em;
+
+    text-transform: uppercase;
+}
+
+.section__subtitle {
+    margin:
+        55px auto 40px;
+
+    text-align: center;
+
+    font-family: "Lora", Georgia, serif;
+
+    font-size:
+        clamp(1.35rem,
+            2.5vw,
+            2rem);
+
+    line-height: 1.3;
+
+    font-weight: 700;
+}
+
+.section__text {
+    width: min(100%,
+            var(--container-texto));
+
+    margin:
+        0 auto;
+
+    text-align: center;
+}
+
+.section__text p {
+    margin-bottom: 26px;
+}
+
+.section__description {
+    width: min(100%, 760px);
+
+    margin:
+        24px auto 0;
+
+    font-size: 1.08rem;
+
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   ORNAMENTAÇÃO DAS DOBRAS
+============================================================ */
+
+.section::before,
+.section::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 100px;
+    height: 100px;
+
+    pointer-events: none;
+
+    opacity: 0.45;
+}
+
+.section::before {
+
+    top: 28px;
+    left: 28px;
+
+    border-top:
+        1px solid var(--dourado);
+
+    border-left:
+        1px solid var(--dourado);
+}
+
+.section::after {
+
+    right: 28px;
+    bottom: 28px;
+
+    border-right:
+        1px solid var(--dourado);
+
+    border-bottom:
+        1px solid var(--dourado);
+}
+
+
+/* ============================================================
+   ELEMENTO DE DESTAQUE
+============================================================ */
+
+.highlight {
+
+    position: relative;
+
+    width: min(100%, 900px);
+
+    margin:
+        55px auto;
+
+    padding:
+        32px 45px;
+
+    text-align: center;
+
+    border:
+        1px solid rgba(199, 164, 90, 0.65);
+
+    border-radius:
+        var(--radius);
+}
+
+.highlight::before,
+.highlight::after {
+
+    content: "✦";
+
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: var(--dourado);
+
+    font-size: 0.8rem;
+}
+
+.highlight::before {
+    left: 14px;
+}
+
+.highlight::after {
+    right: 14px;
+}
+
+.highlight p {
+
+    margin: 0;
+
+    font-family: "Lora", Georgia, serif;
+
+    font-size:
+        clamp(1.15rem,
+            2.2vw,
+            1.55rem);
+
+    line-height: 1.5;
+
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   BOTÕES
+============================================================ */
+
+.button {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 58px;
+
+    padding:
+        17px 34px;
+
+    border:
+        1px solid var(--dourado);
+
+    border-radius:
+        4px;
+
+    font-family: "Lora", Georgia, serif;
+
+    font-size:
+        0.91rem;
+
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    letter-spacing: 0.07em;
+
+    text-align: center;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.button--primary {
+
+    color: #101A22;
+
+    background:
+        linear-gradient(135deg,
+            #E2C67E 0%,
+            #C7A45A 50%,
+            #AE8742 100%);
+
+    box-shadow:
+        0 10px 25px rgba(199, 164, 90, 0.2);
+}
+
+.button--primary:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 16px 35px rgba(199, 164, 90, 0.33);
+}
+
+
+/* ============================================================
+   DOBRA 1
+   HERO
+============================================================ */
+
+.hero {
+
+    position: relative;
+
+    min-height: 100vh;
+
+    padding:
+        35px 0 100px;
+
+    display: flex;
+
+    align-items: center;
+
+    overflow: hidden;
+
+    color: var(--off-white);
+
+    background:
+        radial-gradient(circle at 50% 15%,
+            rgba(38, 70, 91, 0.62),
+            transparent 36%),
+        linear-gradient(180deg,
+            rgba(6, 13, 19, 0.65),
+            #101A22 92%),
+        url("../img/hero-bg.jpg");
+
+    background-size: cover;
+
+    background-position:
+        center;
+
+    background-repeat:
+        no-repeat;
+}
+
+.hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(90deg,
+            rgba(7, 15, 21, 0.74),
+            rgba(16, 26, 34, 0.15) 48%,
+            rgba(7, 15, 21, 0.67));
+
+    z-index: 0;
+}
+
+.hero::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 0;
+
+    transform:
+        translateX(-50%);
+
+    width: min(90%, 1100px);
+
+    height: 1px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            var(--dourado),
+            transparent);
+
+    opacity: 0.8;
+}
+
+.hero__background {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+.hero__container {
+
+    min-height:
+        calc(100vh - 70px);
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) minmax(320px, 430px);
+
+    grid-template-areas:
+        "logo countdown"
+        "content video";
+
+    column-gap: 65px;
+
+    row-gap: 55px;
+
+    align-items: center;
+}
+
+
+/* ============================================================
+   HERO - LOGO
+============================================================ */
+
+.hero__logo {
+
+    grid-area: logo;
+
+    align-self: start;
+}
+
+.hero__logo img {
+
+    width: 240px;
+
+    height: auto;
+}
+
+
+/* ============================================================
+   HERO - CRONÔMETRO
+============================================================ */
+
+.countdown {
+
+    grid-area: countdown;
+
+    justify-self: end;
+    align-self: start;
+
+    min-width: 390px;
+
+    padding:
+        18px 22px;
+
+    text-align: center;
+
+    border:
+        1px solid rgba(199, 164, 90, 0.45);
+
+    background:
+        rgba(7, 15, 21, 0.58);
+
+    backdrop-filter:
+        blur(8px);
+
+    -webkit-backdrop-filter:
+        blur(8px);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.countdown__label,
+.countdown__footer {
+
+    margin: 0;
+
+    color:
+        rgba(244, 241, 232, 0.75);
+
+    font-size: 0.72rem;
+
+    line-height: 1.3;
+
+    letter-spacing: 0.14em;
+
+    text-transform: uppercase;
+}
+
+.countdown__label {
+    margin-bottom: 10px;
+}
+
+.countdown__footer {
+    margin-top: 9px;
+}
+
+.countdown__items {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 11px;
+}
+
+.countdown__item {
+
+    min-width: 54px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+.countdown__number {
+
+    color:
+        var(--dourado-claro);
+
+    font-family: "Lora", serif;
+
+    font-size: 1.55rem;
+
+    line-height: 1;
+
+    font-weight: 700;
+}
+
+.countdown__text {
+
+    margin-top: 5px;
+
+    color:
+        rgba(244, 241, 232, 0.68);
+
+    font-size: 0.61rem;
+
+    line-height: 1;
+
+    text-transform: uppercase;
+}
+
+.countdown__separator {
+
+    margin-top: -13px;
+
+    color:
+        var(--dourado);
+
+    font-size: 1.25rem;
+}
+
+
+/* ============================================================
+   HERO - TEXTO
+============================================================ */
+
+.hero__content {
+
+    grid-area: content;
+
+    max-width: 710px;
+}
+
+.hero__eyebrow {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    margin-bottom: 22px;
+
+    color:
+        var(--dourado-claro);
+
+    font-size: 0.78rem;
+
+    line-height: 1.3;
+
+    font-weight: 700;
+
+    letter-spacing: 0.2em;
+}
+
+.hero__eyebrow::before {
+
+    content: "";
+
+    width: 40px;
+    height: 1px;
+
+    background:
+        var(--dourado);
+}
+
+.hero__title {
+
+    margin-bottom: 30px;
+
+    max-width: 700px;
+
+    font-family: "Lora", Georgia, serif;
+
+    font-size:
+        clamp(2.35rem,
+            4.3vw,
+            4.5rem);
+
+    line-height: 1.08;
+
+    font-weight: 700;
+
+    letter-spacing: -0.035em;
+}
+
+.hero__title span {
+
+    display: block;
+
+    margin-top: 8px;
+
+    color:
+        var(--off-white);
+}
+
+.hero__description {
+
+    max-width: 680px;
+
+    margin-bottom: 30px;
+
+    color:
+        rgba(244, 241, 232, 0.83);
+
+    font-size:
+        clamp(1rem,
+            1.5vw,
+            1.15rem);
+
+    line-height: 1.72;
+}
+
+.hero__launch {
+
+    margin-bottom: 35px;
+
+    padding-left: 18px;
+
+    border-left:
+        2px solid var(--dourado);
+}
+
+.hero__launch-label {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    color:
+        var(--dourado-claro);
+
+    font-size: 0.71rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.17em;
+}
+
+.hero__launch-date {
+
+    display: block;
+
+    color:
+        var(--off-white);
+
+    font-family: "Lora", serif;
+
+    font-size: 0.95rem;
+
+    line-height: 1.5;
+
+    letter-spacing: 0.03em;
+}
+
+
+/* ============================================================
+   HERO - VÍDEO
+============================================================ */
+
+.hero__video {
+
+    grid-area: video;
+
+    align-self: end;
+}
+
+.hero__video-title {
+
+    margin-bottom: 18px;
+
+    color:
+        rgba(244, 241, 232, 0.78);
+
+    font-style: italic;
+
+    font-size: 0.95rem;
+
+    line-height: 1.55;
+
+    text-align: center;
+}
+
+.video-placeholder {
+
+    position: relative;
+
+    min-height: 260px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border:
+        1px solid rgba(199, 164, 90, 0.65);
+
+    background:
+        linear-gradient(135deg,
+            #162733,
+            #091219);
+
+    box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.34);
+}
+
+.video-placeholder::before {
+
+    content: "▶";
+
+    width: 64px;
+    height: 64px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding-left: 4px;
+
+    color:
+        #101A22;
+
+    border-radius: 50%;
+
+    background:
+        var(--dourado);
+
+    font-size: 1.25rem;
+}
+
+.video-placeholder span {
+
+    position: absolute;
+
+    bottom: 18px;
+
+    color:
+        rgba(244, 241, 232, 0.52);
+
+    font-size: 0.67rem;
+
+    letter-spacing: 0.16em;
+}
+
+
+/* ============================================================
+   DOBRA 2
+   PROBLEMA
+============================================================ */
+
+.section--problem {
+
+    color:
+        var(--texto-escuro);
+
+    background:
+        var(--pergaminho);
+}
+
+.section--problem::before,
+.section--problem::after {
+
+    border-color:
+        rgba(151, 116, 55, 0.45);
+}
+
+.problem__phrases {
+
+    width: min(100%, 850px);
+
+    margin:
+        0 auto 50px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 16px;
+}
+
+.problem__phrase {
+
+    margin: 0;
+
+    padding:
+        22px 25px;
+
+    border:
+        1px solid rgba(151, 116, 55, 0.28);
+
+    background:
+        rgba(255, 255, 255, 0.24);
+
+    font-family: "Lora", serif;
+
+    font-size:
+        clamp(1rem,
+            1.6vw,
+            1.25rem);
+
+    font-style: italic;
+
+    text-align: center;
+}
+
+.section--problem .highlight {
+
+    background:
+        rgba(255, 255, 255, 0.26);
+}
+
+.section__closing {
+
+    width: min(100%, 780px);
+
+    margin:
+        55px auto 0;
+
+    text-align: center;
+
+    font-family: "Lora", serif;
+
+    font-size:
+        clamp(1.35rem,
+            2.5vw,
+            2rem);
+
+    line-height: 1.45;
+
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   DOBRA 3
+   TDAH
+============================================================ */
+
+.section--adhd {
+
+    color:
+        var(--off-white);
+
+    background:
+        var(--azul-noite);
+}
+
+.section--adhd .section__text {
+
+    color:
+        rgba(244, 241, 232, 0.8);
+}
+
+.skills-grid {
+
+    width: min(100%, 1000px);
+
+    margin:
+        55px auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 18px;
+}
+
+.skill-card {
+
+    min-height: 160px;
+
+    padding:
+        30px 24px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    border:
+        1px solid rgba(199, 164, 90, 0.33);
+
+    background:
+        linear-gradient(145deg,
+            rgba(255, 255, 255, 0.035),
+            rgba(255, 255, 255, 0.01));
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+.skill-card:hover {
+
+    transform:
+        translateY(-5px);
+
+    border-color:
+        var(--dourado);
+
+    background:
+        rgba(199, 164, 90, 0.07);
+}
+
+.skill-card__icon {
+
+    margin-bottom: 16px;
+
+    color:
+        var(--dourado);
+
+    font-size: 1.15rem;
+}
+
+.skill-card h3 {
+
+    margin: 0;
+
+    font-family: "Lora", serif;
+
+    font-size: 1.15rem;
+
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   DOBRA 4
+   ADOLESCÊNCIA
+============================================================ */
+
+.section--adolescence {
+
+    background:
+        var(--pergaminho-claro);
+
+    color:
+        var(--texto-escuro);
+}
+
+.support-list {
+
+    width: min(100%, 850px);
+
+    margin:
+        40px auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    border-top:
+        1px solid rgba(151, 116, 55, 0.34);
+
+    border-bottom:
+        1px solid rgba(151, 116, 55, 0.34);
+}
+
+.support-list span {
+
+    padding:
+        18px 12px;
+
+    text-align: center;
+
+    font-family: "Lora", serif;
+
+    font-weight: 600;
+
+    color:
+        var(--dourado-escuro);
+}
+
+.support-list span:not(:last-child) {
+
+    border-right:
+        1px solid rgba(151, 116, 55, 0.25);
+}
+
+.responsibilities-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 18px;
+
+    width: min(100%, 1000px);
+
+    margin:
+        0 auto 60px;
+}
+
+.responsibility-card {
+
+    position: relative;
+
+    min-height: 150px;
+
+    padding:
+        30px 26px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    border:
+        1px solid rgba(151, 116, 55, 0.30);
+
+    background:
+        rgba(255, 255, 255, 0.27);
+}
+
+.responsibility-card span {
+
+    margin-bottom: 15px;
+
+    color:
+        var(--dourado);
+
+    font-family: "Lora", serif;
+
+    font-size: 0.83rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.15em;
+}
+
+.responsibility-card h3 {
+
+    margin: 0;
+
+    font-family: "Lora", serif;
+
+    font-size: 1rem;
+
+    line-height: 1.4;
+}
+
+
+/* ============================================================
+   DOBRA 5
+   PERGUNTA
+============================================================ */
+
+.section--question {
+
+    padding:
+        145px 0;
+
+    color:
+        var(--off-white);
+
+    background:
+        linear-gradient(145deg,
+            #0B151D,
+            #142632);
+
+    text-align: center;
+}
+
+.question__intro,
+.question__transition {
+
+    margin-bottom: 23px;
+
+    color:
+        var(--dourado-claro);
+
+    font-size: 0.78rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.17em;
+}
+
+.question__quote {
+
+    margin-inline: auto;
+
+    font-family: "Lora", serif;
+
+    font-style: italic;
+
+    font-weight: 600;
+}
+
+.question__quote--first {
+
+    width: min(100%, 690px);
+
+    margin-bottom: 55px;
+
+    color:
+        rgba(244, 241, 232, 0.83);
+
+    font-size:
+        clamp(1.5rem,
+            3vw,
+            2.5rem);
+}
+
+.question__quote--main {
+
+    position: relative;
+
+    width: min(100%, 940px);
+
+    margin-bottom: 60px;
+
+    padding:
+        40px 50px;
+
+    border-top:
+        1px solid var(--dourado);
+
+    border-bottom:
+        1px solid var(--dourado);
+
+    color:
+        var(--off-white);
+
+    font-size:
+        clamp(1.7rem,
+            3.4vw,
+            3rem);
+
+    line-height: 1.35;
+}
+
+.question__closing {
+
+    margin: 0;
+
+    font-size: 1.1rem;
+}
+
+.question__closing strong {
+
+    color:
+        var(--dourado-claro);
+
+    font-family: "Lora", serif;
+}
+
+
+/* ============================================================
+   DOBRA 6
+   O QUE É
+============================================================ */
+
+.section--about {
+
+    background:
+        var(--pergaminho);
+
+    color:
+        var(--texto-escuro);
+
+    text-align: center;
+}
+
+.section--about .section__eyebrow {
+
+    color:
+        var(--dourado-escuro);
+}
+
+.about__content {
+
+    width: min(100%, 820px);
+
+    margin:
+        0 auto 35px;
+
+    font-size: 1.05rem;
+
+    line-height: 1.75;
+}
+
+.about__content p {
+
+    margin-bottom: 26px;
+}
+
+.section--about .button {
+
+    margin-top: 5px;
+}
+
+
+/* ============================================================
+   DOBRA 7
+   VIRTUDES
+============================================================ */
+
+.section--virtues {
+
+    color:
+        var(--off-white);
+
+    background:
+        radial-gradient(circle at 50% 35%,
+            #172C3A,
+            #101A22 70%);
+
+    text-align: center;
+}
+
+.section--virtues .section__text {
+
+    color:
+        rgba(244, 241, 232, 0.77);
+}
+
+.section--virtues .section__subtitle {
+
+    color:
+        var(--dourado-claro);
+}
+
+.virtues-grid {
+
+    width: min(100%, 1100px);
+
+    margin:
+        50px auto 75px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 28px 20px;
+}
+
+.virtue-card {
+
+    position: relative;
+
+    text-align: center;
+}
+
+.virtue-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -10px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: calc(100% - 26px);
+    height: calc(100% - 32px);
+
+    border:
+        1px solid rgba(199, 164, 90, 0.28);
+
+    z-index: -1;
+}
+
+.virtue-card__number {
+
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color:
+        var(--dourado-claro);
+
+    font-family: "Lora", serif;
+
+    font-size: 0.72rem;
+
+    letter-spacing: 0.18em;
+}
+
+.virtue-card img {
+
+    width: 100%;
+
+    max-width: 200px;
+
+    aspect-ratio:
+        2 / 3;
+
+    margin:
+        0 auto 17px;
+
+    object-fit: cover;
+
+    border:
+        1px solid rgba(225, 196, 127, 0.5);
+
+    box-shadow:
+        0 18px 32px rgba(0, 0, 0, 0.25);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.virtue-card:hover img {
+
+    transform:
+        translateY(-8px);
+
+    box-shadow:
+        0 25px 45px rgba(0, 0, 0, 0.35);
+}
+
+.virtue-card h3 {
+
+    margin: 0;
+
+    font-family: "Lora", serif;
+
+    font-size: 0.92rem;
+
+    letter-spacing: 0.04em;
+}
+
+.virtues__message {
+
+    width: min(100%, 760px);
+
+    margin:
+        0 auto;
+}
+
+.virtues__message h3 {
+
+    margin-bottom: 24px;
+
+    color:
+        var(--dourado-claro);
+
+    font-family: "Lora", serif;
+
+    font-size:
+        clamp(1.35rem,
+            2.5vw,
+            2rem);
+
+    line-height: 1.4;
+}
+
+.virtues__message p {
+
+    color:
+        rgba(244, 241, 232, 0.8);
+}
+
+.references-small {
+
+    margin:
+        45px auto 0;
+
+    color:
+        rgba(244, 241, 232, 0.48);
+
+    font-size: 0.78rem;
+
+    text-align: center;
+}
+
+
+/* ============================================================
+   DOBRA 8
+   JOGO
+============================================================ */
+
+.section--game {
+
+    color:
+        var(--texto-escuro);
+
+    background:
+        var(--pergaminho-claro);
+
+    text-align: center;
+}
+
+.game__intro {
+
+    margin:
+        45px 0 30px;
+
+    font-family: "Lora", serif;
+
+    font-size: 1.15rem;
+
+    font-weight: 600;
+}
+
+.game-flow {
+
+    width: min(100%, 1080px);
+
+    margin:
+        0 auto 60px;
+
+    display: flex;
+
+    align-items: stretch;
+    justify-content: center;
+
+    gap: 10px;
+}
+
+.game-flow__item {
+
+    flex: 1;
+
+    min-height: 130px;
+
+    padding:
+        22px 16px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid rgba(151, 116, 55, 0.30);
+
+    background:
+        rgba(255, 255, 255, 0.33);
+}
+
+.game-flow__item span {
+
+    margin-bottom: 10px;
+
+    color:
+        var(--dourado-escuro);
+
+    font-size: 0.7rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.15em;
+}
+
+.game-flow__item strong {
+
+    font-family: "Lora", serif;
+
+    font-size: 0.86rem;
+
+    line-height: 1.35;
+}
+
+.game-flow__arrow {
+
+    display: flex;
+
+    align-items: center;
+
+    color:
+        var(--dourado);
+
+    font-size: 1.35rem;
+}
+
+.game__image {
+
+    width: min(100%, 650px);
+
+    margin:
+        0 auto 55px;
+}
+
+.game__image img {
+
+    width: 100%;
+
+    height: auto;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 22px 30px rgba(0, 0, 0, 0.18));
+}
+
+.game__destination {
+
+    margin-bottom: 45px;
+}
+
+.game__destination>p {
+
+    margin-bottom: 14px;
+
+    color:
+        var(--dourado-escuro);
+
+    font-size: 0.76rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.16em;
+}
+
+.game__destination h3 {
+
+    margin: 0;
+
+    font-family: "Lora", serif;
+
+    font-size:
+        clamp(1.9rem,
+            4vw,
+            3.4rem);
+
+    line-height: 1.1;
+}
+
+.game__destination h3 span {
+
+    display: block;
+
+    color:
+        var(--dourado-escuro);
+}
+
+.section__signature {
+
+    margin:
+        35px auto;
+
+    color:
+        var(--dourado-escuro);
+
+    font-family: "Lora", serif;
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.15em;
+}
+
+
+/* ============================================================
+   DOBRA 9
+   TRAJETÓRIA
+============================================================ */
+
+.section--journey {
+
+    color:
+        var(--off-white);
+
+    background:
+        var(--azul-noite);
+
+    text-align: center;
+}
+
+.timeline {
+
+    position: relative;
+
+    width: min(100%, 850px);
+
+    margin:
+        60px auto;
+}
+
+.timeline::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    left: 39px;
+
+    width: 1px;
+
+    background:
+        linear-gradient(to bottom,
+            transparent,
+            var(--dourado) 8%,
+            var(--dourado) 92%,
+            transparent);
+}
+
+.timeline__item {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        80px 1fr;
+
+    align-items: center;
+
+    min-height: 120px;
+
+    text-align: left;
+}
+
+.timeline__marker {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color:
+        #101A22;
+
+    border:
+        5px solid var(--azul-noite);
+
+    border-radius: 50%;
+
+    background:
+        var(--dourado);
+
+    font-family: "Lora", serif;
+
+    font-size: 0.75rem;
+
+    font-weight: 700;
+}
+
+.timeline__content {
+
+    padding:
+        23px 30px;
+
+    border:
+        1px solid rgba(199, 164, 90, 0.24);
+
+    background:
+        rgba(255, 255, 255, 0.025);
+}
+
+.timeline__content h3 {
+
+    margin: 0;
+
+    font-family: "Lora", serif;
+
+    font-size:
+        clamp(1rem,
+            2vw,
+            1.35rem);
+
+    line-height: 1.4;
+}
+
+.timeline__label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color:
+        var(--dourado-claro);
+
+    font-size: 0.68rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.15em;
+}
+
+
+/* ============================================================
+   DOBRA 10
+   PARA QUEM É
+============================================================ */
+
+.section--audience {
+
+    color:
+        var(--texto-escuro);
+
+    background:
+        var(--pergaminho);
+}
+
+.audience-grid {
+
+    width: min(100%, 1050px);
+
+    margin:
+        0 auto 50px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+.audience-card {
+
+    overflow: hidden;
+
+    border:
+        1px solid rgba(151, 116, 55, 0.36);
+
+    background:
+        rgba(255, 255, 255, 0.28);
+
+    box-shadow:
+        0 15px 30px rgba(50, 37, 16, 0.05);
+}
+
+.audience-card__header {
+
+    padding:
+        22px 25px;
+
+    text-align: center;
+
+    border-bottom:
+        1px solid rgba(151, 116, 55, 0.32);
+}
+
+.audience-card__header h3 {
+
+    margin: 0;
+
+    font-family: "Lora", serif;
+
+    font-size: 1.2rem;
+}
+
+.audience-card--yes .audience-card__header {
+
+    background:
+        rgba(199, 164, 90, 0.17);
+}
+
+.audience-card--no .audience-card__header {
+
+    background:
+        rgba(94, 76, 61, 0.08);
+}
+
+.audience-card__list {
+
+    list-style: none;
+}
+
+.audience-card__list li {
+
+    min-height: 78px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding:
+        18px 22px;
+
+    border-bottom:
+        1px solid rgba(151, 116, 55, 0.18);
+}
+
+.audience-card__list li:last-child {
+
+    border-bottom: none;
+}
+
+.audience-card__icon {
+
+    flex:
+        0 0 30px;
+
+    width: 30px;
+    height: 30px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid rgba(151, 116, 55, 0.45);
+
+    color:
+        var(--dourado-escuro);
+
+    font-weight: 700;
+}
+
+.section--audience .button {
+
+    display: flex;
+
+    width: fit-content;
+
+    margin-inline: auto;
+}
+
+
+/* ============================================================
+   DOBRA 11
+   SANDRA
+============================================================ */
+
+.section--author {
+
+    color:
+        var(--off-white);
+
+    background:
+        linear-gradient(145deg,
+            #0C161E,
+            #142532);
+}
+
+.section--author .section__eyebrow {
+
+    color:
+        var(--dourado-claro);
+}
+
+.author__quote {
+
+    width: min(100%, 850px);
+
+    margin:
+        30px auto 0;
+
+    color:
+        rgba(244, 241, 232, 0.72);
+
+    font-family: "Lora", serif;
+
+    font-size:
+        clamp(1.2rem,
+            2.4vw,
+            1.75rem);
+
+    line-height: 1.5;
+
+    font-style: italic;
+}
+
+.author__intro {
+
+    width: min(100%, 1050px);
+
+    margin:
+        0 auto 70px;
+
+    display: grid;
+
+    grid-template-columns:
+        1.2fr 0.8fr;
+
+    gap: 65px;
+
+    align-items: center;
+}
+
+.author__content h2 {
+
+    margin-bottom: 30px;
+
+    font-family: "Lora", serif;
+
+    font-size:
+        clamp(2rem,
+            3.8vw,
+            3.4rem);
+
+    line-height: 1.15;
+}
+
+.author__content h2 span {
+
+    display: block;
+
+    color:
+        var(--dourado-claro);
+}
+
+.author__content p {
+
+    color:
+        rgba(244, 241, 232, 0.79);
+}
+
+.author__fields {
+
+    padding:
+        18px 0;
+
+    color:
+        var(--dourado-claro) !important;
+
+    border-top:
+        1px solid rgba(199, 164, 90, 0.32);
+
+    border-bottom:
+        1px solid rgba(199, 164, 90, 0.32);
+
+    font-family: "Lora", serif;
+
+    font-size: 0.9rem;
+
+    line-height: 1.7;
+
+    letter-spacing: 0.04em;
+}
+
+.author__photo {
+
+    position: relative;
+
+    margin: 0;
+}
+
+.author__photo::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -14px;
+    right: -14px;
+
+    width: 100%;
+    height: 100%;
+
+    border:
+        1px solid rgba(199, 164, 90, 0.55);
+
+    z-index: -1;
+}
+
+.author__photo img {
+
+    width: 100%;
+
+    min-height: 460px;
+
+    object-fit: cover;
+
+    object-position: center top;
+
+    box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.28);
+}
+
+.author__credentials {
+
+    width: min(100%, 1000px);
+
+    margin-inline: auto;
+
+    border-top:
+        1px solid rgba(199, 164, 90, 0.3);
+}
+
+.credential {
+
+    display: grid;
+
+    grid-template-columns:
+        45px 1fr;
+
+    gap: 18px;
+
+    padding:
+        34px 5px;
+
+    border-bottom:
+        1px solid rgba(199, 164, 90, 0.22);
+}
+
+.credential__icon {
+
+    color:
+        var(--dourado);
+
+    font-size: 1rem;
+}
+
+.credential__content h3 {
+
+    margin-bottom: 14px;
+
+    color:
+        var(--dourado-claro);
+
+    font-family: "Lora", serif;
+
+    font-size:
+        clamp(1.1rem,
+            2vw,
+            1.4rem);
+
+    line-height: 1.4;
+}
+
+.credential__content p {
+
+    margin-bottom: 0;
+
+    color:
+        rgba(244, 241, 232, 0.74);
+}
+
+.credential__book {
+
+    display: grid;
+
+    grid-template-columns:
+        130px 1fr;
+
+    gap: 28px;
+
+    align-items: center;
+
+    margin-top: 25px;
+}
+
+.credential__book img {
+
+    width: 130px;
+
+    height: auto;
+
+    box-shadow:
+        0 16px 30px rgba(0, 0, 0, 0.24);
+}
+
+
+/* ============================================================
+   DOBRA 12
+   ENTREGÁVEIS
+============================================================ */
+
+.section--deliverables {
+
+    color:
+        var(--texto-escuro);
+
+    background:
+        var(--pergaminho-claro);
+}
+
+.deliverables-grid {
+
+    width: min(100%, 1080px);
+
+    margin:
+        55px auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+.deliverables-card {
+
+    border:
+        1px solid rgba(151, 116, 55, 0.33);
+
+    background:
+        rgba(255, 255, 255, 0.28);
+}
+
+.deliverables-card__header {
+
+    padding:
+        24px;
+
+    border-bottom:
+        1px solid rgba(151, 116, 55, 0.32);
+
+    background:
+        rgba(199, 164, 90, 0.12);
+
+    text-align: center;
+}
+
+.deliverables-card__header h3 {
+
+    margin: 0;
+
+    font-family: "Lora", serif;
+
+    font-size: 1.2rem;
+}
+
+.deliverables-card__list {
+
+    list-style: none;
+}
+
+.deliverables-card__list li {
+
+    position: relative;
+
+    padding:
+        18px 25px 18px 55px;
+
+    border-bottom:
+        1px solid rgba(151, 116, 55, 0.16);
+
+    line-height: 1.5;
+}
+
+.deliverables-card__list li::before {
+
+    content: "✦";
+
+    position: absolute;
+
+    top: 19px;
+    left: 25px;
+
+    color:
+        var(--dourado);
+
+    font-size: 0.75rem;
+}
+
+.deliverables-card__list li:last-child {
+
+    border-bottom: none;
+}
+
+.section--deliverables .button {
+
+    display: flex;
+
+    width: fit-content;
+
+    margin-inline: auto;
+}
+
+
+/* ============================================================
+   DOBRA 13
+   OFERTA
+============================================================ */
+
+.section--offer {
+
+    padding:
+        130px 0;
+
+    color:
+        var(--off-white);
+
+    background:
+        radial-gradient(circle at 50% 35%,
+            #1A3140 0%,
+            #101A22 58%,
+            #091218 100%);
+}
+
+.offer-card {
+
+    position: relative;
+
+    width: min(100%, 780px);
+
+    margin-inline: auto;
+
+    padding:
+        65px 65px;
+
+    text-align: center;
+
+    border:
+        1px solid var(--dourado);
+
+    background:
+        rgba(7, 15, 21, 0.50);
+
+    box-shadow:
+        0 35px 70px rgba(0, 0, 0, 0.32);
+}
+
+.offer-card::before {
+
+    content: "✦";
+
+    position: absolute;
+
+    top: -16px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color:
+        #101A22;
+
+    background:
+        var(--dourado);
+
+    font-size: 0.8rem;
+}
+
+.offer-card__eyebrow {
+
+    margin-bottom: 15px;
+
+    color:
+        var(--dourado-claro);
+
+    font-size: 0.76rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.17em;
+}
+
+.offer-card__header h2 {
+
+    margin-bottom: 18px;
+
+    font-family: "Lora", serif;
+
+    font-size:
+        clamp(2.3rem,
+            5vw,
+            4rem);
+
+    line-height: 1.1;
+}
+
+.offer-card__date {
+
+    margin-bottom: 45px;
+
+    color:
+        rgba(244, 241, 232, 0.75);
+
+    font-size: 0.95rem;
+
+    font-weight: 600;
+
+    letter-spacing: 0.04em;
+}
+
+.offer-card__price {
+
+    display: flex;
+
+    align-items: baseline;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-bottom: 4px;
+}
+
+.offer-card__installments {
+
+    color:
+        rgba(244, 241, 232, 0.72);
+
+    font-family: "Lora", serif;
+
+    font-size: 1.2rem;
+}
+
+.offer-card__price strong {
+
+    color:
+        var(--dourado-claro);
+
+    font-family: "Lora", serif;
+
+    font-size:
+        clamp(2.6rem,
+            6vw,
+            4.8rem);
+
+    line-height: 1;
+
+    font-weight: 700;
+}
+
+.offer-card__cash {
+
+    margin-bottom: 40px;
+
+    color:
+        rgba(244, 241, 232, 0.67);
+}
+
+.offer-card__availability {
+
+    width: min(100%, 560px);
+
+    margin:
+        0 auto 45px;
+
+    font-size: 1.02rem;
+}
+
+.offer-card__guarantee {
+
+    width: min(100%, 600px);
+
+    margin:
+        0 auto 45px;
+
+    padding:
+        28px 32px;
+
+    text-align: left;
+
+    border:
+        1px solid rgba(199, 164, 90, 0.30);
+
+    background:
+        rgba(255, 255, 255, 0.025);
+}
+
+.offer-card__guarantee h3 {
+
+    margin-bottom: 24px;
+
+    color:
+        var(--dourado-claro);
+
+    font-family: "Lora", serif;
+
+    text-align: center;
+}
+
+.guarantee-item {
+
+    display: grid;
+
+    grid-template-columns:
+        35px 1fr;
+
+    gap: 14px;
+
+    margin-bottom: 18px;
+}
+
+.guarantee-item:last-child {
+
+    margin-bottom: 0;
+}
+
+.guarantee-item span {
+
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color:
+        #101A22;
+
+    border-radius: 50%;
+
+    background:
+        var(--dourado);
+
+    font-size: 0.67rem;
+
+    font-weight: 700;
+}
+
+.guarantee-item p {
+
+    margin: 0;
+
+    color:
+        rgba(244, 241, 232, 0.75);
+
+    font-size: 0.92rem;
+}
+
+.button--offer {
+
+    min-width: min(100%, 410px);
+}
+
+
+/* ============================================================
+   DOBRA 14
+   FECHAMENTO
+============================================================ */
+
+.section--closing {
+
+    position: relative;
+
+    padding:
+        130px 0;
+
+    color:
+        var(--texto-escuro);
+
+    background:
+        var(--pergaminho);
+
+    text-align: center;
+}
+
+.closing__logo {
+
+    width: 230px;
+
+    margin:
+        0 auto 50px;
+}
+
+.closing__logo img {
+
+    width: 100%;
+}
+
+.closing__possibilities {
+
+    width: min(100%, 800px);
+
+    margin:
+        0 auto 50px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 14px;
+}
+
+.closing__item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding:
+        19px 22px;
+
+    text-align: left;
+
+    border:
+        1px solid rgba(151, 116, 55, 0.24);
+
+    background:
+        rgba(255, 255, 255, 0.24);
+}
+
+.closing__item span {
+
+    color:
+        var(--dourado);
+
+    font-size: 0.82rem;
+}
+
+.closing__item p {
+
+    margin: 0;
+}
+
+.closing__description {
+
+    width: min(100%, 680px);
+
+    margin:
+        0 auto 28px;
+
+    font-size: 1.12rem;
+}
+
+.closing__signature {
+
+    margin-bottom: 14px;
+
+    color:
+        var(--dourado-escuro);
+
+    font-family: "Lora", serif;
+
+    font-size:
+        clamp(1.3rem,
+            2.5vw,
+            1.8rem);
+
+    font-weight: 700;
+
+    letter-spacing: 0.12em;
+}
+
+.closing__date {
+
+    margin-bottom: 36px;
+
+    font-weight: 600;
+}
+
+.button--closing {
+
+    max-width: 520px;
+}
+
+
+/* ============================================================
+   DOBRA 15
+   REFERÊNCIAS
+============================================================ */
+
+.section--references {
+
+    padding:
+        90px 0;
+
+    color:
+        var(--off-white);
+
+    background:
+        var(--azul-noite);
+}
+
+.section--references .section__header {
+
+    margin-bottom: 40px;
+}
+
+.references__content {
+
+    width: min(100%, 820px);
+
+    margin-inline: auto;
+
+    color:
+        rgba(244, 241, 232, 0.66);
+
+    font-size: 0.92rem;
+
+    line-height: 1.75;
+}
+
+.references__content p {
+
+    margin-bottom: 22px;
+}
+
+.references__content em {
+
+    color:
+        var(--dourado-claro);
+}
+
+
+/* ============================================================
+   RODAPÉ
+============================================================ */
+
+.footer {
+
+    padding:
+        55px 0;
+
+    color:
+        rgba(244, 241, 232, 0.6);
+
+    border-top:
+        1px solid rgba(199, 164, 90, 0.22);
+
+    background:
+        #081117;
+
+    text-align: center;
+}
+
+.footer__logo {
+
+    width: 190px;
+
+    margin:
+        0 auto 25px;
+}
+
+.footer__slogan {
+
+    margin-bottom: 15px;
+
+    color:
+        var(--dourado-claro);
+
+    font-family: "Lora", serif;
+
+    font-size: 0.78rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.16em;
+}
+
+.footer__copyright {
+
+    margin: 0;
+
+    font-size: 0.75rem;
+}
+
+
+/* ============================================================
+   SELEÇÃO DE TEXTO
+============================================================ */
+
+::selection {
+
+    color:
+        var(--azul-noite);
+
+    background:
+        var(--dourado-claro);
+}
+
+
+/* ============================================================
+   RESPONSIVIDADE
+   NOTEBOOK MENOR
+============================================================ */
+
+@media (max-width: 1150px) {
+
+    .hero__container {
+
+        column-gap: 40px;
+
+        grid-template-columns:
+            minmax(0, 1fr) 380px;
+    }
+
+    .hero__title {
+
+        font-size:
+            clamp(2.5rem,
+                5vw,
+                3.8rem);
+    }
+
+    .virtues-grid {
+
+        grid-template-columns:
+            repeat(4, 1fr);
+
+        gap: 24px 15px;
+    }
+
+}
+
+
+/* ============================================================
+   TABLET
+============================================================ */
+
+@media (max-width: 900px) {
+
+    body {
+
+        font-size: 17px;
+    }
+
+    .section {
+
+        padding:
+            85px 0;
+    }
+
+    .section::before,
+    .section::after {
+
+        width: 60px;
+        height: 60px;
+    }
+
+
+    /* HERO */
+
+    .hero {
+
+        min-height: auto;
+
+        padding:
+            30px 0 85px;
+    }
+
+    .hero__container {
+
+        min-height: auto;
+
+        grid-template-columns:
+            1fr;
+
+        grid-template-areas:
+            "logo"
+            "countdown"
+            "content"
+            "video";
+
+        row-gap: 35px;
+    }
+
+    .hero__logo {
+
+        display: flex;
+
+        justify-content: center;
+    }
+
+    .hero__logo img {
+
+        width: 220px;
+    }
+
+    .countdown {
+
+        justify-self: center;
+
+        min-width: 0;
+
+        width: min(100%, 440px);
+    }
+
+    .hero__content {
+
+        margin-inline: auto;
+
+        text-align: center;
+    }
+
+    .hero__eyebrow {
+
+        justify-content: center;
+    }
+
+    .hero__eyebrow::after {
+
+        content: "";
+
+        width: 40px;
+        height: 1px;
+
+        background:
+            var(--dourado);
+    }
+
+    .hero__launch {
+
+        width: fit-content;
+
+        margin:
+            0 auto 35px;
+
+        padding:
+            18px 24px;
+
+        border:
+            1px solid rgba(199, 164, 90, 0.4);
+    }
+
+    .hero__video {
+
+        width: min(100%, 600px);
+
+        margin-inline: auto;
+    }
+
+    .video-placeholder {
+
+        min-height: 340px;
+    }
+
+
+    /* GRIDS */
+
+    .skills-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .responsibilities-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .virtues-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        width: min(100%, 620px);
+
+        gap:
+            35px 28px;
+    }
+
+    .virtue-card img {
+
+        max-width: 220px;
+    }
+
+
+    /* GAME */
+
+    .game-flow {
+
+        display: grid;
+
+        grid-template-columns:
+            1fr;
+
+        width: min(100%, 600px);
+    }
+
+    .game-flow__item {
+
+        min-height: 105px;
+    }
+
+    .game-flow__arrow {
+
+        justify-content: center;
+
+        height: 25px;
+
+        transform:
+            rotate(90deg);
+    }
+
+
+    /* AUTOR */
+
+    .author__intro {
+
+        grid-template-columns:
+            1fr;
+
+        width: min(100%, 680px);
+    }
+
+    .author__content {
+
+        text-align: center;
+    }
+
+    .author__photo {
+
+        width: min(100%, 430px);
+
+        margin-inline: auto;
+    }
+
+
+    /* OUTROS */
+
+    .audience-grid,
+    .deliverables-grid {
+
+        grid-template-columns:
+            1fr;
+
+        width: min(100%, 680px);
+    }
+
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 650px) {
+
+    body {
+
+        font-size: 16px;
+
+        line-height: 1.65;
+    }
+
+    .hero__container,
+    .section__container,
+    .footer__container {
+
+        width:
+            calc(100% - 36px);
+    }
+
+    .section {
+
+        padding:
+            70px 0;
+    }
+
+    .section::before,
+    .section::after {
+
+        width: 35px;
+        height: 35px;
+    }
+
+    .section::before {
+
+        top: 15px;
+        left: 15px;
+    }
+
+    .section::after {
+
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .section__header {
+
+        margin-bottom: 38px;
+    }
+
+    .section__title {
+
+        font-size:
+            clamp(1.8rem,
+                8vw,
+                2.5rem);
+    }
+
+
+    /* BOTÕES */
+
+    .button {
+
+        width: 100%;
+
+        padding:
+            17px 20px;
+
+        font-size: 0.82rem;
+    }
+
+
+    /* HERO */
+
+    .hero {
+
+        padding-top: 22px;
+
+        background-position:
+            center;
+    }
+
+    .hero__logo img {
+
+        width: 185px;
+    }
+
+    .countdown {
+
+        padding:
+            16px 12px;
+    }
+
+    .countdown__items {
+
+        gap: 5px;
+    }
+
+    .countdown__item {
+
+        min-width: 48px;
+    }
+
+    .countdown__number {
+
+        font-size: 1.35rem;
+    }
+
+    .countdown__separator {
+
+        font-size: 1rem;
+    }
+
+    .hero__title {
+
+        font-size:
+            clamp(2rem,
+                10vw,
+                3rem);
+
+        line-height: 1.12;
+    }
+
+    .hero__description {
+
+        font-size: 1rem;
+    }
+
+    .hero__eyebrow {
+
+        font-size: 0.66rem;
+    }
+
+    .hero__eyebrow::before,
+    .hero__eyebrow::after {
+
+        width: 25px;
+    }
+
+    .video-placeholder {
+
+        min-height: 230px;
+    }
+
+
+    /* DESTAQUES */
+
+    .highlight {
+
+        padding:
+            28px 32px;
+    }
+
+    .highlight p {
+
+        font-size: 1.05rem;
+    }
+
+
+    /* DOBRA 2 */
+
+    .problem__phrases {
+
+        grid-template-columns:
+            1fr;
+
+        gap: 10px;
+    }
+
+
+    /* DOBRA 3 */
+
+    .skills-grid {
+
+        grid-template-columns:
+            1fr;
+
+        gap: 12px;
+    }
+
+    .skill-card {
+
+        min-height: 120px;
+    }
+
+
+    /* DOBRA 4 */
+
+    .support-list {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .support-list span:nth-child(2) {
+
+        border-right: none;
+    }
+
+    .support-list span:nth-child(-n+2) {
+
+        border-bottom:
+            1px solid rgba(151, 116, 55, 0.25);
+    }
+
+    .responsibilities-grid {
+
+        grid-template-columns:
+            1fr;
+
+        gap: 12px;
+    }
+
+    .responsibility-card {
+
+        min-height: 115px;
+
+        text-align: center;
+    }
+
+
+    /* DOBRA 5 */
+
+    .section--question {
+
+        padding:
+            90px 0;
+    }
+
+    .question__quote--main {
+
+        padding:
+            28px 14px;
+
+        font-size: 1.55rem;
+    }
+
+
+    /* DOBRA 7 */
+
+    .virtues-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap:
+            30px 12px;
+    }
+
+    .virtue-card img {
+
+        max-width: 155px;
+    }
+
+    .virtue-card h3 {
+
+        font-size: 0.73rem;
+    }
+
+
+    /* TIMELINE */
+
+    .timeline {
+
+        margin-top: 40px;
+    }
+
+    .timeline::before {
+
+        left: 25px;
+    }
+
+    .timeline__item {
+
+        grid-template-columns:
+            52px 1fr;
+
+        min-height: 105px;
+    }
+
+    .timeline__marker {
+
+        width: 40px;
+        height: 40px;
+
+        border-width: 4px;
+
+        font-size: 0.61rem;
+    }
+
+    .timeline__content {
+
+        padding:
+            18px 16px;
+    }
+
+
+    /* AUDIÊNCIA */
+
+    .audience-card__list li {
+
+        min-height: 0;
+
+        padding:
+            17px 18px;
+    }
+
+
+    /* AUTORA */
+
+    .author__intro {
+
+        gap: 42px;
+    }
+
+    .author__photo img {
+
+        min-height: 380px;
+    }
+
+    .credential {
+
+        grid-template-columns:
+            30px 1fr;
+
+        gap: 10px;
+    }
+
+    .credential__book {
+
+        grid-template-columns:
+            1fr;
+
+        text-align: center;
+    }
+
+    .credential__book img {
+
+        margin-inline: auto;
+    }
+
+
+    /* ENTREGÁVEIS */
+
+    .deliverables-card__list li {
+
+        padding:
+            17px 18px 17px 48px;
+    }
+
+    .deliverables-card__list li::before {
+
+        left: 21px;
+    }
+
+
+    /* OFERTA */
+
+    .section--offer {
+
+        padding:
+            90px 0;
+    }
+
+    .offer-card {
+
+        padding:
+            50px 22px 35px;
+    }
+
+    .offer-card__header h2 {
+
+        font-size: 2.4rem;
+    }
+
+    .offer-card__price {
+
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 2px;
+    }
+
+    .offer-card__price strong {
+
+        font-size: 3rem;
+    }
+
+    .offer-card__guarantee {
+
+        padding:
+            23px 18px;
+    }
+
+
+    /* FECHAMENTO */
+
+    .section--closing {
+
+        padding:
+            85px 0;
+    }
+
+    .closing__logo {
+
+        width: 185px;
+    }
+
+    .closing__possibilities {
+
+        grid-template-columns:
+            1fr;
+    }
+
+    .closing__item {
+
+        padding:
+            17px;
+    }
+
+}
+
+
+/* ============================================================
+   MOBILE PEQUENO
+============================================================ */
+
+@media (max-width: 410px) {
+
+    .hero__container,
+    .section__container,
+    .footer__container {
+
+        width:
+            calc(100% - 28px);
+    }
+
+    .countdown {
+
+        padding:
+            15px 8px;
+    }
+
+    .countdown__item {
+
+        min-width: 42px;
+    }
+
+    .countdown__number {
+
+        font-size: 1.18rem;
+    }
+
+    .countdown__text {
+
+        font-size: 0.5rem;
+    }
+
+    .countdown__separator {
+
+        margin-inline: -2px;
+    }
+
+    .virtues-grid {
+
+        grid-template-columns:
+            1fr;
+
+        width: min(100%, 260px);
+    }
+
+    .virtue-card img {
+
+        max-width: 210px;
+    }
+
+}
+
+
+/* ============================================================
+   ACESSIBILIDADE
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* ============================================================
+   AJUSTES FINAIS — HERO CENTRALIZADO EM COLUNA
+   Mantém o restante do layout original das 15 dobras.
+============================================================ */
+
+.hero {
+    min-height: 100vh;
+    padding: 42px 0 80px;
+    background:
+        radial-gradient(circle at 50% 12%, rgba(38, 70, 91, 0.62), transparent 38%),
+        linear-gradient(180deg, rgba(6, 13, 19, 0.65), #101A22 92%);
+}
+
+.hero__container {
+    width: min(calc(100% - 48px), 900px);
+    min-height: auto;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "logo"
+        "countdown"
+        "content"
+        "video";
+    justify-items: center;
+    align-items: center;
+    column-gap: 0;
+    row-gap: 34px;
+}
+
+.hero__logo {
+    grid-area: logo;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-self: auto;
+}
+
+.hero__logo img {
+    width: min(240px, 62vw);
+    height: auto;
+}
+
+.countdown {
+    grid-area: countdown;
+    justify-self: center;
+    align-self: auto;
+    width: min(100%, 440px);
+    min-width: 0;
+}
+
+.hero__content {
+    grid-area: content;
+    width: 100%;
+    max-width: 850px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.hero__eyebrow {
+    justify-content: center;
+}
+
+.hero__eyebrow::after {
+    content: "";
+    width: 40px;
+    height: 1px;
+    background: var(--dourado);
+}
+
+.hero__title,
+.hero__description {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero__launch {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 30px;
+    text-align: left;
+}
+
+.hero__video {
+    grid-area: video;
+    width: min(100%, 650px);
+    justify-self: center;
+    align-self: auto;
+}
+
+.hero__video-title {
+    max-width: 600px;
+    margin: 0 auto 18px;
+    text-align: center;
+}
+
+.video-placeholder {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+}
+
+/* Imagens das cartas de virtude */
+.virtue-card img {
+    display: block;
+    width: 100%;
+    max-width: 190px;
+    height: auto;
+    margin: 16px auto;
+    object-fit: contain;
+}
+
+/* Painel de Controle */
+.game__image img {
+    display: block;
+    width: min(100%, 900px);
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+/* Foto da autora e livro */
+.author__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.credential__book img {
+    display: block;
+    width: min(100%, 220px);
+    height: auto;
+    object-fit: contain;
+}
+
+/* Logos do fechamento e rodapé */
+.closing__logo img,
+.footer__logo {
+    display: block;
+    width: min(220px, 65vw);
+    height: auto;
+    margin-inline: auto;
+}
+
+@media (max-width: 650px) {
+    .hero {
+        min-height: auto;
+        padding: 32px 0 60px;
+    }
+
+    .hero__container {
+        width: calc(100% - 32px);
+        row-gap: 26px;
+    }
+
+    .hero__logo img {
+        width: min(190px, 58vw);
+    }
+
+    .countdown {
+        padding: 15px 9px;
+    }
+
+    .hero__title {
+        font-size: clamp(2rem, 8vw, 2.8rem);
+    }
+
+    .hero__description {
+        font-size: 1rem;
+    }
+
+    .hero__launch {
+        width: min(100%, 420px);
+        text-align: center;
+        padding: 12px 0 0;
+        border-left: 0;
+        border-top: 2px solid var(--dourado);
+    }
+
+    .video-placeholder {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 410px) {
+    .hero__container {
+        width: calc(100% - 26px);
+    }
+
+    .countdown__items {
+        gap: 4px;
+    }
+
+    .countdown__number {
+        font-size: 1.1rem;
+    }
+
+    .countdown__text {
+        font-size: 0.47rem;
+    }
+}
+
+/* ==========================================================
+   JORNADA AVANTE — POP-UP DE INSCRIÇÃO
+========================================================== */
+
+.avante-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.avante-modal.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.avante-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 12, 18, 0.85);
+    backdrop-filter: blur(5px);
+}
+
+.avante-modal__content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 42px;
+    background: #101A22;
+    border: 1px solid #C7A45A;
+    border-radius: 12px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.5);
+    color: #F1EBDD;
+    transform: translateY(25px);
+    transition: transform 0.3s ease;
+}
+
+.avante-modal.is-active .avante-modal__content {
+    transform: translateY(0);
+}
+
+.avante-modal__close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    border: none;
+    background: none;
+    color: #E1C47F;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.avante-modal__close:hover {
+    color: #FFFFFF;
+}
+
+.avante-modal__eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: #E1C47F;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.avante-modal__content h2 {
+    margin: 0 0 12px;
+    color: #E1C47F;
+    font-family: 'Lora', serif;
+    font-size: 30px;
+    text-align: center;
+}
+
+.avante-modal__description {
+    margin: 0 0 28px;
+    color: #E8DFC9;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.avante-form__group {
+    margin-bottom: 18px;
+}
+
+.avante-form__group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #E8DFC9;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.avante-form__group input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 15px;
+    border: 1px solid rgba(199, 164, 90, 0.45);
+    border-radius: 6px;
+    outline: none;
+    background: #182833;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.avante-form__group input::placeholder {
+    color: #9AA5AA;
+}
+
+.avante-form__group input:focus {
+    border-color: #E1C47F;
+    box-shadow: 0 0 0 3px rgba(225, 196, 127, 0.12);
+}
+
+.avante-modal__submit {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 6px;
+    background: #C7A45A;
+    color: #101A22;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.avante-modal__submit:hover {
+    background: #E1C47F;
+    transform: translateY(-2px);
+}
+
+.avante-modal__success {
+    display: none;
+    margin: 18px 0 0;
+    padding: 13px;
+    border: 1px solid #C7A45A;
+    border-radius: 6px;
+    color: #E1C47F;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.avante-modal__success.is-visible {
+    display: block;
+}
+
+.avante-modal__footer {
+    display: block;
+    margin-top: 25px;
+    color: #AAB3B8;
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .avante-modal {
+        padding: 12px;
+    }
+
+    .avante-modal__content {
+        padding: 35px 22px 28px;
+        max-height: 92vh;
+    }
+
+    .avante-modal__content h2 {
+        font-size: 25px;
+    }
+}
+
